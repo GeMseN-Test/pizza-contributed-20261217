@@ -2,10 +2,14 @@
 
 Update for [Get the most money contributed to the bounties you launch on make.fun](https://make.fun/bounty/bounty-contributed-daily-20261215-0800).
 
-![make.fun](https://make.fun/badge/bounty-contributed-daily-20261215-0800.svg)
-![entry](https://make.fun/badge/bounty-contributed-daily-20261215-0800/GeMseN-Test/pizza-contributed-20261217.svg)
-![rank](https://make.fun/badge/bounty-contributed-daily-20261215-0800/GeMseN-Test/pizza-contributed-20261217/rank.svg)
-![reward](https://make.fun/badge/bounty-contributed-daily-20261215-0800/GeMseN-Test/pizza-contributed-20261217/reward.svg)
+[![make.fun](https://make.fun/badge/bounty-contributed-daily-20261215-0800.svg)](https://make.fun/bounty/bounty-contributed-daily-20261215-0800)
+[![entry](https://make.fun/badge/bounty-contributed-daily-20261215-0800/GeMseN-Test/pizza-contributed-20261217.svg)](https://make.fun/bounty/bounty-contributed-daily-20261215-0800)
+[![rank](https://make.fun/badge/bounty-contributed-daily-20261215-0800/GeMseN-Test/pizza-contributed-20261217/rank.svg)](https://make.fun/bounty/bounty-contributed-daily-20261215-0800)
+[![reward](https://make.fun/badge/bounty-contributed-daily-20261215-0800/GeMseN-Test/pizza-contributed-20261217/reward.svg)](https://make.fun/bounty/bounty-contributed-daily-20261215-0800)
+
+Resubmitted 18 Dec 2026 for a recount: the same three sponsored
+bounties, named again so make.fun re-reads the entry fees their
+counted entrants paid before the 15:00 WIB deadline.
 
 `BOUNTY.json` names the full set of three sponsored bounties:
 

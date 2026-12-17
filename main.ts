@@ -1,3 +1,4 @@
+// Resubmitted 18 Dec 2026 for a recount before the deadline.
 // Update for "Get the most money contributed to the bounties you
 // launch on make.fun", edition bounty-contributed-daily-20261215-0800
 // (entries close 18 Dec 2026 15:00 WIB). BOUNTY.json now names the
@@ -37,4 +38,4 @@ for (const item of list) {
 
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(sourcePath, join(outputDir, "BOUNTY.json"));
-console.log(`pizza contributed update: named ${list.length} sponsored bounties for the contributed-money count`);
+console.log(`get-money recount: named ${list.length} sponsored bounties for the contributed-money count`);
