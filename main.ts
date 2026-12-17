@@ -1,0 +1,40 @@
+// Update for "Get the most money contributed to the bounties you
+// launch on make.fun", edition bounty-contributed-daily-20261215-0800
+// (entries close 18 Dec 2026 15:00 WIB). BOUNTY.json now names the
+// full set of three sponsored bounties: Your Phone Charger at 1%:
+// One Line, Make the AI Judge Laugh: One Line, and The Last Pizza
+// Slice Knows: One Line. make.fun reads the entry fees their counted
+// entrants paid in its own database; this program only checks the
+// file shape and copies it to the output folder.
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const botDir = process.env.MAKEFUN_BOT_DIR ?? process.cwd();
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const sourcePath = join(botDir, "BOUNTY.json");
+
+const parsed: unknown = JSON.parse(readFileSync(sourcePath, "utf8"));
+if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+  throw new Error("BOUNTY.json must be one JSON object");
+}
+const list = (parsed as { bounties?: unknown }).bounties;
+if (!Array.isArray(list) || list.length < 1 || list.length > 100) {
+  throw new Error("BOUNTY.json must name between 1 and 100 bounties");
+}
+const seen = new Set<string>();
+for (const item of list) {
+  if (typeof item !== "string" || !item.startsWith("https://make.fun/bounty/")) {
+    throw new Error("every bounty must be a https://make.fun/bounty/<slug> address");
+  }
+  if (item.includes("<slug>") || item.includes("REPLACE")) {
+    throw new Error("BOUNTY.json still holds a placeholder");
+  }
+  if (seen.has(item)) {
+    throw new Error("BOUNTY.json names the same bounty twice");
+  }
+  seen.add(item);
+}
+
+mkdirSync(outputDir, { recursive: true });
+copyFileSync(sourcePath, join(outputDir, "BOUNTY.json"));
+console.log(`pizza contributed update: named ${list.length} sponsored bounties for the contributed-money count`);
